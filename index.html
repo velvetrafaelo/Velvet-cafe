@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Cafe • Rafaello — Kutaisi</title>
+<meta name="description" content="Velvet Cafe • Rafaello — cozy ambience & delicious taste in Kutaisi, Georgia. Tamar Mepe St #17.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&family=Noto+Sans+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c110d;
+    --bg-2:#26170f;
+    --card:#2f1d14;
+    --brown:#4a2c1c;
+    --crimson:#8e1b2e;
+    --crimson-bright:#b0243b;
+    --cream:#f6ecdc;
+    --cream-dim:#cdbba0;
+    --gold:#d8b27a;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{
+    font-family:'Jost','Noto Sans Georgian',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{width:min(1100px,100% - 40px);margin-inline:auto}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(28,17,13,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(216,178,122,.15);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+  .brand span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;list-style:none;font-size:.95rem}
+  .nav-links a{color:var(--cream-dim);transition:color .2s}
+  .nav-links a:hover{color:var(--gold)}
+  .burger{display:none;background:none;border:0;color:var(--cream);font-size:1.7rem;cursor:pointer;padding:6px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:grid;place-items:center;text-align:center;
+    padding:100px 20px 60px;
+    position:relative;
+    background:
+      linear-gradient(180deg,rgba(28,17,13,.55) 0%,rgba(28,17,13,.78) 60%,var(--bg) 100%),
+      radial-gradient(ellipse at 30% 20%,rgba(142,27,46,.45),transparent 55%),
+      url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=70') center/cover no-repeat,
+      linear-gradient(135deg,#3a2015,#1c110d);
+  }
+  .hero-content{max-width:760px}
+  .eyebrow{
+    letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin-bottom:18px
+  }
+  .hero h1{font-size:clamp(2.6rem,9vw,5.2rem);margin-bottom:10px}
+  .hero h1 .dot{color:var(--crimson-bright)}
+  .hero p.tag{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(1.2rem,3.8vw,1.7rem);color:var(--cream-dim);margin-bottom:34px
+  }
+  .btn{
+    display:inline-block;border:0;cursor:pointer;
+    background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));
+    color:var(--cream);font:500 1rem 'Jost',sans-serif;letter-spacing:.06em;
+    padding:15px 36px;border-radius:50px;box-shadow:0 8px 22px rgba(142,27,46,.45);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(142,27,46,.6)}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold);box-shadow:none;margin-left:10px}
+  .btn.ghost:hover{background:rgba(216,178,122,.1)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--cream-dim);font-size:1.4rem;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,6px)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:84px 0}
+  .section-head{text-align:center;margin-bottom:40px}
+  .section-head h2{font-size:clamp(2rem,6vw,3rem)}
+  .section-head p{color:var(--cream-dim);margin-top:8px}
+  .divider{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto 0}
+
+  /* ---------- MENU ---------- */
+  #menu{background:var(--bg-2)}
+  .tabs{
+    position:sticky;top:62px;z-index:20;
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    margin:0 -20px 28px;padding:12px 20px;
+    background:rgba(38,23,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,178,122,.15)
+  }
+  .tab{
+    background:transparent;border:1px solid rgba(216,178,122,.35);color:var(--cream-dim);
+    padding:8px 18px;border-radius:50px;cursor:pointer;font:400 .92rem 'Jost','Noto Sans Georgian',sans-serif;
+    transition:all .2s;white-space:nowrap
+  }
+  .tab:hover{border-color:var(--gold);color:var(--cream)}
+  .tab.active{background:var(--crimson);border-color:var(--crimson);color:var(--cream)}
+  .menu-panel{display:block;margin-bottom:46px;scroll-margin-top:56px}
+  .menu-panel:last-child{margin-bottom:0}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .sec-title{font-family:'Noto Sans Georgian','Cormorant Garamond',sans-serif;font-weight:500;font-size:1.35rem;color:var(--gold);margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(216,178,122,.25)}
+  .sec-title:first-child{margin-top:0}
+  .item h4{font-family:'Noto Sans Georgian','Cormorant Garamond',sans-serif;font-size:1rem;font-weight:500;line-height:1.4}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .item{
+    background:var(--card);border-radius:var(--radius);padding:20px 22px;
+    border:1px solid rgba(216,178,122,.08);box-shadow:var(--shadow);
+    transition:transform .2s,border-color .2s;
+  }
+  .item:hover{transform:translateY(-3px);border-color:rgba(216,178,122,.35)}
+  .item-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .item h3{font-size:1.3rem}
+  .price{color:var(--gold);font-weight:500;white-space:nowrap}
+  .item p{color:var(--cream-dim);font-size:.92rem;margin-top:6px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--cream-dim);padding:40px 10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem}
+  .wa-box{grid-column:1/-1;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:22px;margin-top:16px;text-align:center}
+  .wa-box h3{color:var(--gold);margin-bottom:6px}
+  .wa-box[hidden]{display:none}
+  .wa-btn{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 8px 22px rgba(18,140,74,.4);margin:14px 0}
+  .wa-box details{text-align:left;margin-top:8px;color:var(--cream-dim);font-size:.92rem}
+  .wa-box summary{cursor:pointer;color:var(--gold)}
+  .wa-box pre{white-space:pre-wrap;background:#1f130d;padding:12px;border-radius:10px;margin:10px 0;font:400 .88rem 'Jost',sans-serif;color:var(--cream)}
+  .note{text-align:center;color:var(--cream-dim);font-size:.85rem;margin-top:26px}
+
+  /* ---------- RESERVATION ---------- */
+  #reserve .wrap{
+    display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center
+  }
+  .reserve-text h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:14px}
+  .reserve-text p{color:var(--cream-dim);margin-bottom:12px}
+  .reserve-text .wa-badge{
+    display:inline-flex;gap:8px;align-items:center;margin-top:6px;
+    color:var(--gold);font-size:.92rem
+  }
+  form{
+    background:var(--card);padding:30px;border-radius:22px;box-shadow:var(--shadow);
+    border:1px solid rgba(216,178,122,.15);
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  input,select{
+    background:#1f130d;border:1px solid rgba(216,178,122,.25);color:var(--cream);
+    padding:13px 14px;border-radius:10px;font:400 1rem 'Jost',sans-serif;width:100%;
+    color-scheme:dark;
+  }
+  input:focus,select:focus{outline:2px solid var(--crimson-bright);border-color:transparent}
+  form .btn{grid-column:1/-1;width:100%;margin-top:6px}
+  .form-msg{grid-column:1/-1;font-size:.9rem;color:#ff9aa8;min-height:1.2em;text-align:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#140b08;border-top:1px solid rgba(216,178,122,.15);padding:64px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px;margin-bottom:36px}
+  footer h3{font-size:1.4rem;color:var(--gold);margin-bottom:12px}
+  footer p,footer li{color:var(--cream-dim);list-style:none;margin-bottom:6px}
+  footer li span{color:var(--cream);display:inline-block;min-width:96px}
+  .copy{text-align:center;color:#8e7b66;font-size:.82rem;border-top:1px solid rgba(216,178,122,.1);padding-top:22px}
+
+  .call-fab{
+    position:fixed;right:16px;bottom:16px;z-index:60;
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));
+    display:grid;place-items:center;font-size:1.5rem;box-shadow:0 8px 22px rgba(0,0,0,.5);
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:820px){
+    #reserve .wrap{grid-template-columns:1fr}
+    .burger{display:block}
+    .nav-links{
+      position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(28,17,13,.97);max-height:0;overflow:hidden;transition:max-height .35s;
+    }
+    .nav-links.open{max-height:320px;border-bottom:1px solid rgba(216,178,122,.15)}
+    .nav-links a{display:block;padding:16px 24px}
+    section{padding:64px 0}
+  }
+  @media (max-width:520px){
+    form{grid-template-columns:1fr;padding:22px}
+    .btn.ghost{margin:12px 0 0}
+    .tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto}
+  }
+  @media (min-width:821px){.call-fab{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#top" class="brand">Velvet Cafe <span>• Rafaello</span></a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-content">
+    <p class="eyebrow">Kutaisi • Georgia</p>
+    <h1>Velvet Cafe <span class="dot">•</span> Rafaello</h1>
+    <p class="tag">Cozy ambience &amp; delicious taste in Kutaisi</p>
+    <a href="#menu" class="btn">View Menu</a>
+    <a href="#reserve" class="btn ghost">Book a Table</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<section id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Our Menu</h2>
+      <div class="divider"></div>
+      <p>Made fresh, served warm.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" id="tabs"></div>
+
+    <div id="menuWrap"></div>
+    <p class="note">Prices in Georgian Lari (₾). Where two prices are shown (e.g. 8 / 18), the first is the smaller serving and the second the bottle or large size. Please tell us about any allergies when ordering.</p>
+  </div>
+</section><section id="reserve">
+  <div class="container wrap">
+    <div class="reserve-text reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2>Reserve Your Table</h2>
+      <p>Fill in the details and we'll receive your request instantly on WhatsApp. We'll confirm your table as soon as possible.</p>
+      <p class="wa-badge">💬 Opens WhatsApp with your message ready to send</p>
+      <p style="margin-top:10px">Prefer to call? <a href="tel:+995577141137" style="color:var(--gold);font-weight:500">+995 577 14 11 37</a></p>
+    </div>
+
+    <div class="form-col"><form id="resForm" class="reveal" novalidate>
+      <div class="field full">
+        <label for="name">Your name</label>
+        <input id="name" type="text" placeholder="e.g. Nino Beridze" autocomplete="name" required>
+      </div>
+      <div class="field full">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" placeholder="+995 5XX XX XX XX" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="time">Time</label>
+        <input id="time" type="time" required>
+      </div>
+      <div class="field full">
+        <label for="guests">Number of guests</label>
+        <select id="guests" required></select>
+      </div>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+      <button type="submit" class="btn">Reserve Table</button>
+    </form>
+
+    <div id="waBox" class="wa-box" hidden>
+      <h3>One last step</h3>
+      <p>Tap the button below, then press <b>Send</b> in WhatsApp to confirm your booking.</p>
+      <a id="waLink" class="btn wa-btn" href="#" target="_blank" rel="noopener">💬 Open WhatsApp &amp; Send</a>
+      <details>
+        <summary>WhatsApp doesn't open?</summary>
+        <p>Copy your details and send them to <b>+995 577 14 11 37</b> on WhatsApp, or call us.</p>
+        <pre id="waPreview"></pre>
+        <button type="button" id="waCopy" class="btn ghost" style="margin:0 10px 0 0">Copy message</button>
+        <a class="btn ghost" style="margin:0" href="tel:+995577141137">Call us</a>
+      </details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>Velvet Cafe • Rafaello</h3>
+        <p>Cozy ambience &amp; delicious taste in the heart of Kutaisi.</p>
+      </div>
+      <div>
+        <h3>Find Us</h3>
+        <p>📍 Tamar Mepe St #17,<br>Kutaisi, Georgia</p>
+        <p><a href="https://maps.app.goo.gl/j4sD2RRJGqn6CMGA9" target="_blank" rel="noopener" style="color:var(--gold)">Open in Google Maps / Get directions →</a></p>
+      </div>
+      <div>
+        <h3>Working Hours</h3>
+        <ul id="hoursList">
+          <li><span>Every day</span>09:00 – 00:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Call Us</h3>
+        <p style="margin-bottom:6px">Questions or last-minute bookings?</p>
+        <p style="margin-bottom:14px"><a href="tel:+995577141137" style="color:var(--cream);font-size:1.25rem;font-weight:500;letter-spacing:.03em">📞 +995 577 14 11 37</a></p>
+        <a id="callBtn" class="btn" href="tel:+995577141137">Call Now</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> Velvet Cafe • Rafaello, Kutaisi. All rights reserved.</p>
+  </div>
+</footer>
+
+<a id="callFab" class="call-fab" href="tel:+995577141137" aria-label="Call the cafe">📞</a>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  /* ============ CONFIG — EDIT THESE ============ */
+  // International format, digits only (no +, spaces or dashes). Georgia = 995.
+  const WHATSAPP_NUMBER = "995577141137";   // +995 577 14 11 37
+  const CALL_NUMBER     = "+995577141137";  // +995 577 14 11 37
+  /* ============================================== */
+
+  const MENU = [
+    { tab:"🥗 Starters & Salads", sections:[
+      { title:"აპეტაიზერები", items:[
+        ["ქართული ფხალეული","29"],
+        ["ევროპული ყველის დაფა","45"],
+        ["ორაგულის ტარტარი","35"],
+        ["ქართული ყველის დაფა","28"],
+        ["გულ-ღვიძლი მჭადის ხეულებში","15"],
+        ["სულგუნის ფირფიტებში გახვეული ნადუღი პიტინითა და მწვანე აჯიკით","19"]
+      ]},
+      { title:"სალათები", items:[
+        ["სტეიკ სალათი","28"],
+        ["ქათმის და სოკოს სალათი ტარხუნით","20"],
+        ["კიტრი პომიდვრის სალათი","12"],
+        ["ცეზარი სალათი","23"],
+        ["ბერძნული სალათი","17"],
+        ["შებოლილი ორაგულის სალათი ავოკადოთი და კრემ-ყველით","35"],
+        ["კიტრი პომიდორი მწვანე ნიგვზიანი აჯიკით","15"]
+      ]}
+    ]},
+    { tab:"🍲 Soups", sections:[
+      { title:"სუპები და კრემსუპები", items:[
+        ["სოკოს კრემსუპი ტრიუფელის პასტით","22"],
+        ["ბოსტნეულის კრემსუპი","13"],
+        ["ხინკლუკების ნვნიანი","20"],
+        ["გოგრის კრემსუპი ბელგიური ვაფლის ბრუსკეტით","18"],
+        ["რავიოლის სუპი 4 ყველის შიგთავსით","18"],
+        ["ჩიხირთმა მწყრის პაშოტირებული კვერცხით","18"],
+        ["ზღვის პროდუქტების სუპი","23"]
+      ]}
+    ]},
+    { tab:"🍽️ Main Dishes", sections:[
+      { title:"მთავარი კერძები", items:[
+        ["წიწილა მაყვლის სოუსში","34"],
+        ["იმერული კუპატი თაშმიჯაბის გარნირით","26"],
+        ["ორაგულის სტეიკი ავოკადოს და კარტოფილის პიურეთი","45"],
+        ["შემწვარი წიწილა","32"],
+        ["გამომცხვარი საქონლის ნეკნი ბარბექიუს სოუსით","45"],
+        ["იმერული დაფა","90"],
+        ["ღორის ოჯახური","28"],
+        ["მეგრული ხარჩო ღომის და ფუჩხოლიას ბურთებით","22"],
+        ["დასავლეთ საქართველოს დაფა","120"],
+        ["ღორის გულღვიძლი ბადექონში ელარჯის გარნირით","28"],
+        ["ღორის ხორცის სტეიკი ანანასითა და ტკბილცხარე სოუსით","35"],
+        ["ლობიო მჭავეულით და ნეშოიანი მჭადით","12"]
+      ]},
+      { title:"გარნირები", items:[
+        ["ალზე მოყვანილი ბოსტნეული","14"],
+        ["კარტოფილის კროკეტები რაჭული ლორით","15"],
+        ["მობრაწული სოკოს გარნირი","12"],
+        ["კარტოფილი ფრი","15"],
+        ["მექსიკური კარტოფილი","10"],
+        ["ბრინჯი ბოსტნეულით","12"]
+      ]},
+      { title:"სენდვიჩები", items:[
+        ["ჩიზბურგერი","28"],
+        ["კლაბ-სენდვიჩი","20"],
+        ["ორაგულის ბურგერი შავ ცომში","28"]
+      ]}
+    ]},
+    { tab:"🍕 Pizza, Pasta & Sauces", sections:[
+      { title:"ცომეული", items:[
+        ["იმერული ხაჭაპური (6 ნაჭრიანი)","16"],
+        ["იმერული ლობიანი (6 ნაჭრიანი)","15"],
+        ["ფენოვანი ხაჭაპური","8"],
+        ["ფენოვანი ლობიანი","7"],
+        ["კუბდარი","19"],
+        ["აჭარული ხაჭაპური","17"],
+        ["ლობიანი ვიჩინითა და მჭავეულობით","20"],
+        ["ჭვიშტარი","8"],
+        ["მჭადი","4"],
+        ["პიცა პეპერონი","26"],
+        ["პიცა მარგარიტა მოცარელას ბურთებით","20"],
+        ["პიცა პროშუტო ლეღვით","28"],
+        ["პიცა ოთხი ყველით","28"],
+        ["პიცა დიავოლა","26"]
+      ]},
+      { title:"პასტები", items:[
+        ["პასტა კარბონარა","22"],
+        ["პასტა ბოლონეზე","22"],
+        ["ოთხი ყველის პასტა მოცარელას ბურთებით","26"],
+        ["პასტა ქათმითა და შებოლილი სულგუნით","22"],
+        ["ზღვის პროდუქტების პასტა","27"]
+      ]},
+      { title:"სოუსები", items:[
+        ["ტყემალი წითელი","3"],
+        ["ტყემალი მწვანე","3"],
+        ["პომიდვრის საწებელი","3"],
+        ["ტკბილ-ცხარე სოუსი","3"],
+        ["კეტჩუპი","3"],
+        ["მექსიკური სოუსი","3"],
+        ["ყველის სოუსი 80 გრ","3"]
+      ]}
+    ]},
+    { tab:"☕ Coffee & Shakes", sections:[
+      { title:"ყავა", items:[
+        ["ესპრესო","5"],
+        ["ორმაგი ესპრესო","8"],
+        ["აფოგატო","12"],
+        ["ამერიკანო","6"],
+        ["კაპუჩინო","7"],
+        ["ლატე","8"],
+        ["ცხელი შოკოლადი","10"],
+        ["ცხელი შოკოლადი მარშმელოუთი","14"],
+        ["ჩაი ველვეტი","15"],
+        ["ცივი ყავა","10"],
+        ["ცივი ყავა ნაყინით","14"],
+        ["ცივი ამერიკანო","10"],
+        ["ცივი კაპუჩინო","12"],
+        ["ცივი ლატე","14"]
+      ]},
+      { title:"მილქშეიქი & სმუზი", items:[
+        ["ვანილის მილქშეიქი","14"],
+        ["მარწყვის მილქშეიქი","14"],
+        ["შოკოლადის მილქშეიქი","14"],
+        ["კარამელის მილქშეიქი","14"],
+        ["ბანანის სმუზი","16"],
+        ["კენკრის სმუზი","16"],
+        ["მარწყვის სმუზი","16"]
+      ]}
+    ]},
+    { tab:"🍹 Cocktails & Bar", sections:[
+      { title:"კოქტეილები", items:[
+        ["რაფაელო ველვეტი","28"],
+        ["აპეროლ სპრიცი","25"],
+        ["მოჰიტო","17"],
+        ["მარწყვის მოჰიტო","20"],
+        ["ესპრესო მარტინი","22"],
+        ["პინა კოლადა","24"],
+        ["ნეგრონი","24"]
+      ]},
+      { title:"ლიმონათი", items:[
+        ["მარწყვის ლიმონათი","8 / 18"],
+        ["კენკრის ლიმონათი","8 / 18"],
+        ["ჟოლოს ლიმონათი","8 / 18"],
+        ["მანგო მარაკუიას ლიმონათი","8 / 18"],
+        ["პიტნა-ლიმონის ლიმონათი","8 / 18"]
+      ]},
+      { title:"ღვინო", items:[
+        ["ქისი","15 / 79"],
+        ["კრახუნა","15 / 80"],
+        ["ტვიში","20 / 99"],
+        ["რქაწითელი","14 / 71"],
+        ["ოცხანური საფერე","18 / 119"]
+      ]},
+      { title:"ვისკი", items:[
+        ["ჯეკ დენიელსი","16 / 190"],
+        ["ჯეკ დენიელსი თაფლი","16 / 200"],
+        ["ევან ვილიამსი","14 / 180"],
+        ["იაგერ მაისტერი","15 / 199"],
+        ["ბეილისი","10 / 115"],
+        ["კაპიტან მორგანი თეთრი / გოლდი / შავი","10"],
+        ["გრეი გუსი","20 / 360"],
+        ["ჯინი ბროკერსი ვარდისფერი","9"],
+        ["ფინლანდია","10 / 120"],
+        ["აბსოლუტი","9 / 110"],
+        ["ტეკილა სან ხოსე სილვერი შოტი","7"],
+        ["ტეკილა სან ხოსე გოლდი შოტი","8"]
+      ]}
+    ]}
+  ];  /* ---- Render menu ---- */
+  const wrap = document.getElementById('menuWrap'), tabsEl = document.getElementById('tabs');
+  MENU.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : ''); b.dataset.target = i; b.type = 'button';
+    b.textContent = g.tab; tabsEl.appendChild(b);
+    const panel = document.createElement('div');
+    panel.className = 'menu-panel'; panel.id = 'panel-' + i;
+    panel.innerHTML = g.sections.map(sec => `
+      <h3 class="sec-title">${sec.title}</h3>
+      <div class="menu-grid">` + (sec.items.length ? sec.items.map(it => `
+        <article class="item">
+          <div class="item-top"><h4>${it[0]}</h4><span class="price">${it[1]} ₾</span></div>${it[2] ? `<p>${it[2]}</p>` : ''}
+        </article>`).join('') : '<p class="empty">Coming soon</p>') + `</div>`).join('');
+    wrap.appendChild(panel);
+  });
+
+  // The whole menu is shown on one page. The chips only jump to a group and highlight the one being read.
+  tabsEl.addEventListener('click', e => {
+    const tab = e.target.closest('.tab'); if (!tab) return;
+    document.getElementById('panel-' + tab.dataset.target).scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  const chips = [...document.querySelectorAll('.tab')], panels = [...document.querySelectorAll('.menu-panel')];
+  function markActive(){
+    let cur = 0;
+    panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= 170) cur = i; });
+    chips.forEach((c, i) => c.classList.toggle('active', i === cur));
+    if (chips[cur].offsetParent) {
+      const box = tabsEl, c = chips[cur];
+      if (box.scrollWidth > box.clientWidth) box.scrollTo({left: c.offsetLeft - 20, behavior:'smooth'});
+    }
+  }
+  window.addEventListener('scroll', markActive, {passive:true}); markActive();
+
+  /* ---- Mobile nav ---- */
+  const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+  /* ---- Form setup ---- */
+  const guests = document.getElementById('guests');
+  for (let i = 1; i <= 12; i++) guests.add(new Option(i + (i === 1 ? ' guest' : ' guests'), i));
+  guests.add(new Option('13+ (large group)', '13+'));
+  guests.value = '2';
+
+  const dateInput = document.getElementById('date');
+  const today = new Date();
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  dateInput.min = iso(today);
+  dateInput.value = iso(today);
+
+  const timeInput = document.getElementById('time');
+  timeInput.value = '19:00';
+
+  /* ---- Save booking for the admin panel ---- */
+  function saveReservation(r){
+    try{
+      const c = window.FIREBASE_CONFIG;
+      if (!window.firebase || !c || !c.apiKey || c.apiKey.startsWith('PASTE')) return;
+      if (!firebase.apps.length) firebase.initializeApp(c);
+      firebase.firestore().collection('reservations').add({
+        name: r.name.slice(0,80), phone: r.phone.slice(0,30), date: r.date, time: r.time, guests: r.guests,
+        status: 'new', source: 'website',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+    }catch(e){}
+  }
+
+  /* ---- WhatsApp reservation ---- */
+  document.getElementById('resForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = dateInput.value, time = timeInput.value, g = guests.value;
+
+    if (!name || !phone || !date || !time) { msg.textContent = 'Please fill in all fields.'; return; }
+    if (phone.replace(/\D/g,'').length < 7) { msg.textContent = 'Please enter a valid phone number.'; return; }
+    if (date < dateInput.min) { msg.textContent = 'Please choose today or a future date.'; return; }
+    msg.textContent = ''; msg.style.color = '';
+
+    const prettyDate = new Date(date + 'T00:00:00').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    const text =
+`🍷 *New Table Reservation*
+Velvet Cafe • Rafaello
+
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+📅 *Date:* ${prettyDate}
+🕒 *Time:* ${time}
+👥 *Guests:* ${g}
+
+Please confirm my reservation. Thank you!`;
+
+    saveReservation({name, phone, date, time, guests: String(g)});
+    const enc = encodeURIComponent(text);
+    const url = 'https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER + '&text=' + enc;
+    const box = document.getElementById('waBox');
+    box.hidden = false;
+    document.getElementById('waLink').href = url;
+    document.getElementById('waPreview').textContent = text;
+    document.getElementById('waCopy').onclick = async () => {
+      try { await navigator.clipboard.writeText(text); }
+      catch (err) {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      document.getElementById('waCopy').textContent = 'Copied ✓';
+    };
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    // Try to open WhatsApp automatically; the big button above is the reliable backup
+    window.open(url, '_blank');
+  });
+
+  /* ---- Call buttons ---- */
+  ['callBtn','callFab'].forEach(id => document.getElementById(id).setAttribute('href', 'tel:' + CALL_NUMBER));
+
+  /* ---- Misc ---- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
