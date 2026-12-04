@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Velvet Cafe — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#1c110d;--bg2:#26170f;--card:#2f1d14;--crimson:#8e1b2e;--crimson-b:#b0243b;--cream:#f6ecdc;--dim:#cdbba0;--gold:#d8b27a;--green:#2e9e5b;--line:rgba(216,178,122,.18)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--cream);min-height:100vh;-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:'Cormorant Garamond',serif}
+  button,input{font:inherit}
+  [hidden]{display:none!important}
+  a{color:inherit}
+
+  /* login */
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .login form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;width:min(380px,100%);display:grid;gap:14px}
+  .login h1{font-size:2rem;text-align:center}
+  .login p.sub{text-align:center;color:var(--dim);font-size:.9rem;margin-top:-8px}
+  input{background:#1f130d;border:1px solid var(--line);color:var(--cream);padding:13px 14px;border-radius:10px;width:100%}
+  input:focus{outline:2px solid var(--crimson-b)}
+  .btn{background:linear-gradient(135deg,var(--crimson-b),var(--crimson));color:var(--cream);border:0;border-radius:50px;padding:12px 24px;cursor:pointer;font-weight:500}
+  .btn.sm{padding:7px 14px;font-size:.85rem}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .btn.green{background:var(--green)}
+  .err{color:#ff9aa8;font-size:.9rem;text-align:center;min-height:1.2em}
+
+  /* app */
+  header{position:sticky;top:0;z-index:10;background:rgba(28,17,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  header h1{font-size:1.4rem}
+  header h1 span{color:var(--gold)}
+  .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+  main{width:min(1150px,100% - 28px);margin:20px auto 60px}
+  .banner{background:linear-gradient(135deg,var(--crimson-b),var(--crimson));border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pop .4s}
+  @keyframes pop{from{transform:scale(.97);opacity:0}}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:1.9rem;font-family:'Cormorant Garamond',serif;color:var(--gold)}
+  .stat span{color:var(--dim);font-size:.85rem}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .tools input{max-width:260px}
+  .chip{background:transparent;border:1px solid var(--line);color:var(--dim);padding:8px 16px;border-radius:50px;cursor:pointer}
+  .chip.on{background:var(--crimson);border-color:var(--crimson);color:var(--cream)}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:820px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem;vertical-align:middle}
+  th{color:var(--gold);font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:#2a1a11}
+  tr.new td:first-child{box-shadow:inset 4px 0 var(--crimson-b)}
+  tr:last-child td{border-bottom:0}
+  .badge{padding:3px 11px;border-radius:50px;font-size:.78rem;font-weight:500;display:inline-block}
+  .b-new{background:var(--crimson-b)}.b-confirmed{background:var(--green)}.b-cancelled{background:#555}.b-done{background:#6a5a8c}
+  .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .empty{padding:40px;text-align:center;color:var(--dim)}
+  small{color:var(--dim)}
+  @media(max-width:700px){
+    table{min-width:0}thead{display:none}
+    tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+    td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}
+    td::before{content:attr(data-l);color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+    td.actcell{display:block;padding-top:8px}td.actcell::before{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="loginView">
+  <form id="loginForm">
+    <h1>Velvet Cafe</h1>
+    <p class="sub">Admin panel</p>
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Log in</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="appView" hidden>
+  <header>
+    <h1>Velvet Cafe <span>• Reservations</span></h1>
+    <div class="hbtns">
+      <button class="btn sm ghost" id="alertBtn">🔔 Enable alerts</button>
+      <button class="btn sm ghost" id="csvBtn">⬇ Export CSV</button>
+      <button class="btn sm ghost" id="outBtn">Log out</button>
+    </div>
+  </header>
+  <main>
+    <div class="banner" id="banner" hidden>
+      <div><b id="bannerTxt"></b></div>
+      <button class="btn sm ghost" id="bannerX" style="color:#fff;border-color:#fff">OK</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="sNew">0</b><span>New (waiting)</span></div>
+      <div class="stat"><b id="sToday">0</b><span>Today</span></div>
+      <div class="stat"><b id="sUp">0</b><span>Upcoming</span></div>
+      <div class="stat"><b id="sAll">0</b><span>All bookings</span></div>
+    </div>
+
+    <div class="tools">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="new">New</button>
+      <button class="chip" data-f="today">Today</button>
+      <button class="chip" data-f="upcoming">Upcoming</button>
+      <button class="chip" data-f="confirmed">Confirmed</button>
+      <button class="chip" data-f="cancelled">Cancelled</button>
+      <input id="search" type="search" placeholder="Search name or phone…">
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Received</th><th>Guest</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No reservations yet. New bookings will appear here instantly.</div>
+    </div>
+    <p class="err" id="appErr" style="margin-top:14px"></p>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script><script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const cfg = window.FIREBASE_CONFIG || {};
+  if (!window.firebase || !cfg.apiKey || cfg.apiKey.startsWith('PASTE')) {
+    $('loginErr').textContent = !window.firebase
+      ? 'Could not load Firebase. Check your internet connection and reload the page.'
+      : 'Firebase is not set up yet. Fill in firebase-config.js first.';
+    $('loginForm').querySelector('button').disabled = true;
+    return;
+  }
+  firebase.initializeApp(cfg);
+  const auth = firebase.auth(), db = firebase.firestore();
+  let all = [], filter = 'all', first = true, unsub = null, audioCtx = null;
+
+  /* ---------- login ---------- */
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('loginErr').textContent = '';
+    try { audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } catch(_){}
+    try { await auth.signInWithEmailAndPassword($('email').value.trim(), $('pass').value); }
+    catch(err){ $('loginErr').textContent = 'Wrong email or password.'; }
+  });
+  $('outBtn').onclick = () => auth.signOut();
+
+  auth.onAuthStateChanged(user => {
+    if (user && user.email === window.ADMIN_EMAIL) {
+      $('loginView').hidden = true; $('appView').hidden = false; listen();
+    } else {
+      if (user) { $('loginErr').textContent = 'This account is not allowed.'; auth.signOut(); }
+      if (unsub) { unsub(); unsub = null; }
+      $('appView').hidden = true; $('loginView').hidden = false; first = true;
+    }
+  });
+
+  /* ---------- live data ---------- */
+  function listen(){
+    unsub = db.collection('reservations').orderBy('createdAt','desc').onSnapshot(snap => {
+      $('appErr').textContent = '';
+      if (!first) snap.docChanges().forEach(c => { if (c.type === 'added' && !c.doc.metadata.hasPendingWrites) notify(c.doc.data()); });
+      first = false;
+      all = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      render();
+    }, err => { $('appErr').textContent = 'Could not load reservations: ' + err.message; });
+  }
+
+  /* ---------- notifications ---------- */
+  function beep(){
+    try{
+      const ctx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+      [0,.25,.5].forEach((t,i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = i===1 ? 1040 : 784; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(.25, ctx.currentTime+t); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+t+.22);
+        o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.25);
+      });
+    }catch(_){}
+  }
+  function notify(r){
+    beep();
+    if (navigator.vibrate) navigator.vibrate([200,100,200]);
+    const txt = `🔔 New booking: ${r.name} — ${r.date} ${r.time}, ${r.guests} guests`;
+    $('bannerTxt').textContent = txt; $('banner').hidden = false;
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification('New reservation', {body: `${r.name} • ${r.date} ${r.time} • ${r.guests} guests`}); } catch(_){}
+    }
+  }
+  $('bannerX').onclick = () => $('banner').hidden = true;
+  $('alertBtn').onclick = async () => {
+    try { audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); } catch(_){}
+    beep();
+    if ('Notification' in window) {
+      const p = await Notification.requestPermission();
+      $('alertBtn').textContent = p === 'granted' ? '🔔 Alerts on' : '🔕 Alerts blocked';
+    } else $('alertBtn').textContent = '🔔 Sound on';
+  };
+
+  /* ---------- render ---------- */
+  const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtTs = ts => ts && ts.toDate ? ts.toDate().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '…';
+  const waDigits = p => { let d = String(p).replace(/\D/g,''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 9) d = '995' + d; return d; };
+
+  function render(){
+    const t = todayStr(), q = $('search').value.trim().toLowerCase();
+    $('sNew').textContent = all.filter(r => r.status === 'new').length;
+    $('sToday').textContent = all.filter(r => r.date === t && r.status !== 'cancelled').length;
+    $('sUp').textContent = all.filter(r => r.date >= t && r.status !== 'cancelled').length;
+    $('sAll').textContent = all.length;
+    const n = all.filter(r => r.status === 'new').length;
+    document.title = (n ? `(${n}) ` : '') + 'Velvet Cafe — Admin';
+
+    let list = all.filter(r => {
+      if (filter === 'new') return r.status === 'new';
+      if (filter === 'today') return r.date === t;
+      if (filter === 'upcoming') return r.date >= t && r.status !== 'cancelled';
+      if (filter === 'confirmed' || filter === 'cancelled') return r.status === filter;
+      return true;
+    }).filter(r => !q || (r.name||'').toLowerCase().includes(q) || (r.phone||'').includes(q));
+
+    $('empty').hidden = list.length > 0;
+    $('rows').innerHTML = list.map(r => {
+      const msg = encodeURIComponent(`Hello ${r.name}! Your table at Velvet Cafe • Rafaello is ${r.status === 'cancelled' ? 'unfortunately not available' : 'confirmed'} for ${r.date} at ${r.time} (${r.guests} guests). ${r.status === 'cancelled' ? 'Please contact us to choose another time.' : 'We look forward to seeing you!'}`);
+      return `<tr class="${r.status}">
+        <td data-l="Received"><small>${fmtTs(r.createdAt)}</small></td>
+        <td data-l="Guest"><b>${esc(r.name)}</b></td>
+        <td data-l="Phone"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></td>
+        <td data-l="Date">${esc(r.date)}${r.date === t ? ' <small>(today)</small>' : ''}</td>
+        <td data-l="Time">${esc(r.time)}</td>
+        <td data-l="Guests">${esc(r.guests)}</td>
+        <td data-l="Status"><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td>
+        <td class="actcell"><div class="acts">
+          ${r.status !== 'confirmed' ? `<button class="btn sm green" data-a="confirmed" data-id="${r.id}">Confirm</button>` : ''}
+          ${r.status !== 'cancelled' ? `<button class="btn sm ghost" data-a="cancelled" data-id="${r.id}">Cancel</button>` : ''}
+          ${r.status === 'confirmed' ? `<button class="btn sm ghost" data-a="done" data-id="${r.id}">Done</button>` : ''}
+          <a class="btn sm ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${waDigits(r.phone)}?text=${msg}">WhatsApp</a>
+          <button class="btn sm ghost" data-a="delete" data-id="${r.id}">🗑</button>
+        </div></td></tr>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); filter = c.dataset.f; render();
+  });
+  $('search').addEventListener('input', render);
+
+  $('rows').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const ref = db.collection('reservations').doc(b.dataset.id);
+    try {
+      if (b.dataset.a === 'delete') { if (confirm('Delete this reservation permanently?')) await ref.delete(); }
+      else await ref.update({status: b.dataset.a});
+    } catch(err){ $('appErr').textContent = 'Action failed: ' + err.message; }
+  });
+
+  /* ---------- CSV export ---------- */
+  $('csvBtn').onclick = () => {
+    const rows = [['Received','Name','Phone','Date','Time','Guests','Status']].concat(
+      all.map(r => [r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toISOString() : '', r.name, r.phone, r.date, r.time, r.guests, r.status]));
+    const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'reservations-' + todayStr() + '.csv'; a.click();
+  };
+})();
+</script>
+</body>
+</html>
