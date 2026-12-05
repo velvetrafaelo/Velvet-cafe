@@ -11,7 +11,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--cream);min-height:100vh;-webkit-font-smoothing:antialiased}
   h1,h2{font-family:'Cormorant Garamond',serif}
-  button,input{font:inherit}
+  button,input,select{font:inherit}
   [hidden]{display:none!important}
   a{color:inherit}
 
@@ -20,8 +20,8 @@
   .login form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;width:min(380px,100%);display:grid;gap:14px}
   .login h1{font-size:2rem;text-align:center}
   .login p.sub{text-align:center;color:var(--dim);font-size:.9rem;margin-top:-8px}
-  input{background:#1f130d;border:1px solid var(--line);color:var(--cream);padding:13px 14px;border-radius:10px;width:100%}
-  input:focus{outline:2px solid var(--crimson-b)}
+  input,select{background:#1f130d;border:1px solid var(--line);color:var(--cream);padding:13px 14px;border-radius:10px;width:100%;color-scheme:dark}
+  input:focus,select:focus{outline:2px solid var(--crimson-b)}
   .btn{background:linear-gradient(135deg,var(--crimson-b),var(--crimson));color:var(--cream);border:0;border-radius:50px;padding:12px 24px;cursor:pointer;font-weight:500}
   .btn.sm{padding:7px 14px;font-size:.85rem}
   .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
@@ -36,29 +36,63 @@
   main{width:min(1150px,100% - 28px);margin:20px auto 60px}
   .banner{background:linear-gradient(135deg,var(--crimson-b),var(--crimson));border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pop .4s}
   @keyframes pop{from{transform:scale(.97);opacity:0}}
+  .vtabs{display:flex;gap:10px;margin-bottom:18px}
+  .vt{background:transparent;border:1px solid var(--line);color:var(--dim);padding:10px 22px;border-radius:50px;cursor:pointer}
+  .vt.on{background:var(--crimson);border-color:var(--crimson);color:var(--cream)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
   .stat b{display:block;font-size:1.9rem;font-family:'Cormorant Garamond',serif;color:var(--gold)}
   .stat span{color:var(--dim);font-size:.85rem}
   .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-  .tools input{max-width:260px}
+  .tools input[type=search]{max-width:260px}
   .chip{background:transparent;border:1px solid var(--line);color:var(--dim);padding:8px 16px;border-radius:50px;cursor:pointer}
   .chip.on{background:var(--crimson);border-color:var(--crimson);color:var(--cream)}
   .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow-x:auto}
-  table{width:100%;border-collapse:collapse;min-width:820px}
+  table{width:100%;border-collapse:collapse;min-width:980px}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem;vertical-align:middle}
   th{color:var(--gold);font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:#2a1a11}
   tr.new td:first-child{box-shadow:inset 4px 0 var(--crimson-b)}
   tr:last-child td{border-bottom:0}
+  td select{padding:7px 8px;min-width:130px;font-size:.88rem}
   .badge{padding:3px 11px;border-radius:50px;font-size:.78rem;font-weight:500;display:inline-block}
   .b-new{background:var(--crimson-b)}.b-confirmed{background:var(--green)}.b-cancelled{background:#555}.b-done{background:#6a5a8c}
   .acts{display:flex;gap:6px;flex-wrap:wrap}
   .empty{padding:40px;text-align:center;color:var(--dim)}
   small{color:var(--dim)}
+
+  /* tables view */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+  .panel h2{font-size:1.5rem;color:var(--gold);margin-bottom:14px}
+  .panel h3{font-family:'Jost',sans-serif;font-size:1rem;font-weight:500;color:var(--gold);margin:20px 0 10px}
+  .tools .fld{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .tools .fld input,.tools .fld select{width:auto;min-width:140px}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .tcard{border-radius:14px;padding:14px;border:1px solid var(--line);background:#26170f;display:flex;flex-direction:column;gap:6px}
+  .tcard.free{border-color:rgba(46,158,91,.6);box-shadow:inset 0 3px 0 var(--green)}
+  .tcard.busy{border-color:rgba(176,36,59,.7);box-shadow:inset 0 3px 0 var(--crimson-b);background:#33191b}
+  .tt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .tt b{font-size:1.1rem}
+  .ts{font-size:.88rem}
+  .tcard.free .ts{color:#7fd9a2}
+  .tl{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+  .urow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+  .urow select{width:auto;min-width:160px;padding:8px}
+  .inline{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .inline input[type=text]{flex:2;min-width:160px}
+  .inline input[type=number]{flex:1;min-width:90px}
+  .inline input[list]{flex:1.4;min-width:150px}
+  #tgrid h3:first-child{margin-top:0}
+  .tgrid + h3{margin-top:22px}
+  .bulk{margin:6px 0 16px}
+  .bulk summary{cursor:pointer;color:var(--gold);padding:6px 0}
+  .bulk p{margin:6px 0}
+  textarea{background:#1f130d;border:1px solid var(--line);color:var(--cream);padding:12px 14px;border-radius:10px;width:100%;font:inherit;margin-bottom:10px}
+  textarea:focus{outline:2px solid var(--crimson-b)}
+
   @media(max-width:700px){
     table{min-width:0}thead{display:none}
     tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
-    td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}
+    td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;align-items:center}
     td::before{content:attr(data-l);color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
     td.actcell{display:block;padding-top:8px}td.actcell::before{display:none}
   }
@@ -81,7 +115,7 @@
 <!-- APP -->
 <div id="appView" hidden>
   <header>
-    <h1>Velvet Cafe <span>• Reservations</span></h1>
+    <h1>Velvet Cafe <span>• Admin</span></h1>
     <div class="hbtns">
       <button class="btn sm ghost" id="alertBtn">🔔 Enable alerts</button>
       <button class="btn sm ghost" id="csvBtn">⬇ Export CSV</button>
@@ -94,38 +128,85 @@
       <button class="btn sm ghost" id="bannerX" style="color:#fff;border-color:#fff">OK</button>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b id="sNew">0</b><span>New (waiting)</span></div>
-      <div class="stat"><b id="sToday">0</b><span>Today</span></div>
-      <div class="stat"><b id="sUp">0</b><span>Upcoming</span></div>
-      <div class="stat"><b id="sAll">0</b><span>All bookings</span></div>
+    <div class="vtabs">
+      <button class="vt on" data-v="res">📋 Reservations</button>
+      <button class="vt" data-v="tbl">🪑 Tables</button>
     </div>
 
-    <div class="tools">
-      <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="new">New</button>
-      <button class="chip" data-f="today">Today</button>
-      <button class="chip" data-f="upcoming">Upcoming</button>
-      <button class="chip" data-f="confirmed">Confirmed</button>
-      <button class="chip" data-f="cancelled">Cancelled</button>
-      <input id="search" type="search" placeholder="Search name or phone…">
+    <!-- RESERVATIONS VIEW -->
+    <div id="resView">
+      <div class="stats">
+        <div class="stat"><b id="sNew">0</b><span>New (waiting)</span></div>
+        <div class="stat"><b id="sToday">0</b><span>Today</span></div>
+        <div class="stat"><b id="sUp">0</b><span>Upcoming</span></div>
+        <div class="stat"><b id="sAll">0</b><span>All bookings</span></div>
+      </div>
+
+      <div class="tools">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="new">New</button>
+        <button class="chip" data-f="today">Today</button>
+        <button class="chip" data-f="upcoming">Upcoming</button>
+        <button class="chip" data-f="confirmed">Confirmed</button>
+        <button class="chip" data-f="cancelled">Cancelled</button>
+        <input id="search" type="search" placeholder="Search name or phone…">
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Received</th><th>Guest</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th><th>Table</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>No reservations yet. New bookings will appear here instantly.</div>
+      </div>
     </div>
 
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Received</th><th>Guest</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div class="empty" id="empty" hidden>No reservations yet. New bookings will appear here instantly.</div>
+    <!-- TABLES VIEW -->
+    <div id="tblView" hidden>
+      <section class="panel">
+        <h2>Table availability</h2>
+        <div class="tools">
+          <label class="fld">Date<input id="avDate" type="date"></label>
+          <label class="fld">Time<input id="avTime" type="time"></label>
+          <label class="fld">Stay length
+            <select id="avDur">
+              <option value="90">1.5 hours</option>
+              <option value="120" selected>2 hours</option>
+              <option value="150">2.5 hours</option>
+              <option value="180">3 hours</option>
+            </select>
+          </label>
+        </div>
+        <div id="tgrid"></div>
+        <div id="unassigned"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Manage tables</h2>
+        <form id="tblForm" class="inline">
+          <input id="tName" type="text" placeholder="Table name, e.g. Table 1" maxlength="30" required>
+          <input id="tSeats" type="number" min="1" max="40" placeholder="Seats" required>
+          <input id="tZone" type="text" list="zoneList" placeholder="Floor / zone (optional)" maxlength="30">
+          <datalist id="zoneList"></datalist>
+          <button class="btn sm" type="submit">Add table</button>
+        </form>
+        <details class="bulk">
+          <summary>Add many tables at once</summary>
+          <p><small>One table per line: <b>name, seats, floor</b> &nbsp;(example: <i>Table 1, 4, Floor 1</i>)</small></p>
+          <textarea id="tBulk" rows="8" placeholder="Table 1, 4, Floor 1&#10;Table 2, 4, Floor 1&#10;Table 7, 3, Floor 2"></textarea>
+          <button class="btn sm" id="tBulkBtn" type="button">Add all</button>
+        </details>
+        <div id="tlist"></div>
+      </section>
     </div>
+
     <p class="err" id="appErr" style="margin-top:14px"></p>
   </main>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+</div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js"></script><script>
+<script src="firebase-config.js"></script>
+<script>
 (function(){
   const $ = id => document.getElementById(id);
   const cfg = window.FIREBASE_CONFIG || {};
@@ -138,7 +219,7 @@
   }
   firebase.initializeApp(cfg);
   const auth = firebase.auth(), db = firebase.firestore();
-  let all = [], filter = 'all', first = true, unsub = null, audioCtx = null;
+  let all = [], tables = [], filter = 'all', first = true, unsub = null, unsubT = null, audioCtx = null;
 
   /* ---------- login ---------- */
   $('loginForm').addEventListener('submit', async e => {
@@ -155,6 +236,7 @@
     } else {
       if (user) { $('loginErr').textContent = 'This account is not allowed.'; auth.signOut(); }
       if (unsub) { unsub(); unsub = null; }
+      if (unsubT) { unsubT(); unsubT = null; }
       $('appView').hidden = true; $('loginView').hidden = false; first = true;
     }
   });
@@ -166,8 +248,12 @@
       if (!first) snap.docChanges().forEach(c => { if (c.type === 'added' && !c.doc.metadata.hasPendingWrites) notify(c.doc.data()); });
       first = false;
       all = snap.docs.map(d => ({id:d.id, ...d.data()}));
-      render();
+      render(); renderTables();
     }, err => { $('appErr').textContent = 'Could not load reservations: ' + err.message; });
+    unsubT = db.collection('tables').orderBy('order').onSnapshot(snap => {
+      tables = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      render(); renderTables();
+    }, err => { $('appErr').textContent = 'Could not load tables (did you publish the new rules?): ' + err.message; });
   }
 
   /* ---------- notifications ---------- */
@@ -201,12 +287,23 @@
     } else $('alertBtn').textContent = '🔔 Sound on';
   };
 
-  /* ---------- render ---------- */
+  /* ---------- helpers ---------- */
   const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtTs = ts => ts && ts.toDate ? ts.toDate().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '…';
   const waDigits = p => { let d = String(p).replace(/\D/g,''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 9) d = '995' + d; return d; };
+  const toMin = t => { const [h, m] = String(t || '0:0').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  const DUR = () => Number($('avDur').value) || 120;
+  const active = r => r.status !== 'cancelled';
+  const clash = (a, b) => a.date === b.date && Math.abs(toMin(a.time) - toMin(b.time)) < DUR();
+  const hasTable = r => tables.some(t => t.id === r.table);
+  const zoneOf = t => t.zone || 'Tables';
+  const zones = () => [...new Set(tables.map(zoneOf))];
+  const tableSelect = r => `<select data-tbl="${r.id}"><option value="">— choose table —</option>${
+    zones().map(z => `<optgroup label="${esc(z)}">${tables.filter(t => zoneOf(t) === z).map(t =>
+      `<option value="${t.id}"${r.table === t.id ? ' selected' : ''}>${esc(t.name)} (${esc(t.seats)})</option>`).join('')}</optgroup>`).join('')}</select>`;
 
+  /* ---------- reservations view ---------- */
   function render(){
     const t = todayStr(), q = $('search').value.trim().toLowerCase();
     $('sNew').textContent = all.filter(r => r.status === 'new').length;
@@ -234,6 +331,7 @@
         <td data-l="Date">${esc(r.date)}${r.date === t ? ' <small>(today)</small>' : ''}</td>
         <td data-l="Time">${esc(r.time)}</td>
         <td data-l="Guests">${esc(r.guests)}</td>
+        <td data-l="Table">${tableSelect(r)}</td>
         <td data-l="Status"><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td>
         <td class="actcell"><div class="acts">
           ${r.status !== 'confirmed' ? `<button class="btn sm green" data-a="confirmed" data-id="${r.id}">Confirm</button>` : ''}
@@ -245,8 +343,8 @@
     }).join('');
   }
 
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); filter = c.dataset.f; render();
+  document.querySelectorAll('.tools .chip[data-f]').forEach(c => c.onclick = () => {
+    document.querySelectorAll('.tools .chip[data-f]').forEach(x => x.classList.toggle('on', x === c)); filter = c.dataset.f; render();
   });
   $('search').addEventListener('input', render);
 
@@ -259,11 +357,115 @@
     } catch(err){ $('appErr').textContent = 'Action failed: ' + err.message; }
   });
 
+  /* ---------- assign a table to a booking ---------- */
+  document.addEventListener('change', async e => {
+    const sel = e.target.closest('select[data-tbl]'); if (!sel) return;
+    const r = all.find(x => x.id === sel.dataset.tbl); if (!r) return;
+    const tid = sel.value, t = tables.find(x => x.id === tid);
+    if (t) {
+      let warn = '';
+      const other = all.find(x => x.id !== r.id && active(x) && x.table === tid && clash(x, r));
+      if (other) warn += `${t.name} is already booked at ${other.time} by ${other.name}.\n`;
+      const g = parseInt(r.guests, 10);
+      if (!isNaN(g) && g > t.seats) warn += `${t.name} has ${t.seats} seats, but this booking is for ${r.guests} guests.\n`;
+      if (warn && !confirm(warn + '\nAssign anyway?')) { render(); renderTables(); return; }
+    }
+    try { await db.collection('reservations').doc(r.id).update({table: tid}); }
+    catch(err){ $('appErr').textContent = 'Could not assign the table: ' + err.message; }
+  });
+
+  /* ---------- tables view ---------- */
+  function renderTables(){
+    const date = $('avDate').value, time = $('avTime').value;
+    const card = t => {
+      const list = all.filter(r => active(r) && r.table === t.id && r.date === date).sort((a, b) => toMin(a.time) - toMin(b.time));
+      const busy = list.find(r => Math.abs(toMin(r.time) - toMin(time)) < DUR());
+      return `<div class="tcard ${busy ? 'busy' : 'free'}">
+        <div class="tt"><b>${esc(t.name)}</b><span>👥 ${esc(t.seats)}</span></div>
+        <div class="ts">${busy ? `Booked: ${esc(busy.name)}, ${esc(busy.time)} (${esc(busy.guests)})` : 'Free at this time'}</div>
+        ${list.length ? `<div class="tl">${list.map(r => `<small>${esc(r.time)} · ${esc(r.name)} · ${esc(r.guests)}</small>`).join('')}</div>` : ''}
+      </div>`;
+    };
+    $('tgrid').innerHTML = tables.length
+      ? zones().map(z => `<h3>${esc(z)}</h3><div class="tgrid">${tables.filter(t => zoneOf(t) === z).map(card).join('')}</div>`).join('')
+      : '<div class="empty">No tables yet. Add your tables in “Manage tables” below.</div>';
+    const zl = [...new Set(['სართული 1', 'სართული 2', ...zones().filter(z => z !== 'Tables')])];
+    $('zoneList').innerHTML = zl.map(z => `<option value="${esc(z)}">`).join('');
+
+    const un = all.filter(r => active(r) && r.date === date && !hasTable(r)).sort((a, b) => toMin(a.time) - toMin(b.time));
+    $('unassigned').innerHTML = un.length
+      ? `<h3>Bookings without a table on this date (${un.length})</h3>` + un.map(r =>
+          `<div class="urow"><span><b>${esc(r.name)}</b> · ${esc(r.time)} · ${esc(r.guests)} guests</span>${tableSelect(r)}</div>`).join('')
+      : '';
+
+    $('tlist').innerHTML = tables.map(t =>
+      `<div class="urow"><span><b>${esc(t.name)}</b> · ${esc(t.seats)} seats${t.zone ? ' · ' + esc(t.zone) : ''}</span>
+        <span class="acts"><button class="btn sm ghost" data-te="${t.id}">Edit</button><button class="btn sm ghost" data-td="${t.id}">🗑</button></span></div>`).join('');
+  }
+
+  $('tblForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('tName').value.trim(), seats = parseInt($('tSeats').value, 10);
+    if (!name || !(seats > 0)) return;
+    try {
+      await db.collection('tables').add({name, seats, zone: $('tZone').value.trim(), order: Date.now()});
+      $('tName').value = ''; $('tSeats').value = ''; $('tName').focus();
+    } catch(err){ $('appErr').textContent = 'Could not add the table: ' + err.message; }
+  });
+
+  $('tlist').addEventListener('click', async e => {
+    const ed = e.target.closest('button[data-te]'), dl = e.target.closest('button[data-td]');
+    try {
+      if (ed) {
+        const t = tables.find(x => x.id === ed.dataset.te); if (!t) return;
+        const name = prompt('Table name:', t.name); if (name === null) return;
+        const seats = parseInt(prompt('Seats:', t.seats), 10);
+        const zone = prompt('Floor / zone (can be empty):', t.zone || '');
+        if (name.trim() && seats > 0) await db.collection('tables').doc(t.id).update({name: name.trim(), seats, zone: (zone || '').trim()});
+      } else if (dl) {
+        const t = tables.find(x => x.id === dl.dataset.td); if (!t) return;
+        if (confirm(`Delete "${t.name}"? Bookings assigned to it will become unassigned.`)) await db.collection('tables').doc(t.id).delete();
+      }
+    } catch(err){ $('appErr').textContent = 'Action failed: ' + err.message; }
+  });
+
+  $('tBulkBtn').onclick = async () => {
+    const lines = $('tBulk').value.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    const bad = [], base = Date.now(), batch = db.batch();
+    lines.forEach((l, i) => {
+      const p = l.split(',').map(x => x.trim()), seats = parseInt(p[1], 10);
+      if (!p[0] || !(seats > 0)) { bad.push(l); return; }
+      batch.set(db.collection('tables').doc(), {name: p[0].slice(0, 30), seats, zone: p.slice(2).join(', ').slice(0, 30), order: base + i});
+    });
+    if (bad.length) { $('appErr').textContent = 'Check these lines (format: name, seats, floor): ' + bad.join(' | '); return; }
+    try { await batch.commit(); $('tBulk').value = ''; $('appErr').textContent = ''; }
+    catch(err){ $('appErr').textContent = 'Could not add the tables: ' + err.message; }
+  };
+
+  /* date / time / stay length controls */
+  const pad = n => String(n).padStart(2, '0');
+  $('avDate').value = todayStr();
+  $('avTime').value = pad(Math.min(23, new Date().getHours() + 1)) + ':00';
+  try { const d = localStorage.getItem('velvetStay'); if (d) $('avDur').value = d; } catch(_){}
+  ['avDate','avTime','avDur'].forEach(id => $(id).addEventListener('input', () => {
+    if (id === 'avDur') { try { localStorage.setItem('velvetStay', $('avDur').value); } catch(_){} }
+    renderTables();
+  }));
+
+  /* switch between Reservations and Tables */
+  document.querySelectorAll('.vt').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.vt').forEach(x => x.classList.toggle('on', x === b));
+    $('resView').hidden = b.dataset.v !== 'res'; $('tblView').hidden = b.dataset.v !== 'tbl';
+    renderTables();
+  });
+
   /* ---------- CSV export ---------- */
   $('csvBtn').onclick = () => {
-    const rows = [['Received','Name','Phone','Date','Time','Guests','Status']].concat(
-      all.map(r => [r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toISOString() : '', r.name, r.phone, r.date, r.time, r.guests, r.status]));
-    const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
+    const tname = r => { const t = tables.find(x => x.id === r.table); return t ? t.name : ''; };
+    const rows = [['Received','Name','Phone','Date','Time','Guests','Table','Status']].concat(
+      all.map(r => [r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toISOString() : '', r.name, r.phone, r.date, r.time, r.guests, tname(r), r.status]));
+    const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
     a.download = 'reservations-' + todayStr() + '.csv'; a.click();
