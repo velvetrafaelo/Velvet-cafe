@@ -1,0 +1,42 @@
+/* Velvet Cafe • Rafaello — LIGHT colour theme from the storefront:
+   ivory awnings, deep green frames, warm gold. Loaded after the main styles. */
+:root{
+  --bg:#f8f2e4;
+  --bg-2:#f0e8d2;
+  --card:#fffbf1;
+  --brown:#e6dcc0;
+  --crimson:#2b6b4e;
+  --crimson-bright:#3f8a66;
+  --cream:#1d3a2b;
+  --cream-dim:#4d6556;
+  --gold:#9a7424;
+  --shadow:0 6px 18px rgba(29,58,43,.12);
+}
+nav{background:rgba(248,242,228,.92);border-bottom-color:rgba(29,58,43,.15)}
+.hero{
+  background:
+    linear-gradient(180deg,rgba(248,242,228,.80) 0%,rgba(248,242,228,.90) 60%,var(--bg) 100%),
+    radial-gradient(ellipse at 30% 20%,rgba(63,138,102,.18),transparent 55%),
+    url('images.jpeg') center/cover no-repeat,
+    linear-gradient(135deg,#f3ead2,#f8f2e4);
+}
+.btn,.btn:hover{color:#fff}
+.btn.ghost,.btn.ghost:hover{color:var(--gold)}
+.btn:not(.ghost):not(.wa-btn){box-shadow:0 8px 20px rgba(43,107,78,.28)}
+.btn:not(.ghost):not(.wa-btn):hover{box-shadow:0 12px 26px rgba(43,107,78,.4)}
+.btn.ghost:hover{background:rgba(154,116,36,.1)}
+.tabs{background:rgba(240,232,210,.95);border-bottom-color:rgba(29,58,43,.15)}
+.tab{border-color:rgba(29,58,43,.3)}
+.tab.active{color:#fff}
+.item{border-color:rgba(29,58,43,.1)}
+.item:hover{border-color:rgba(43,107,78,.45)}
+.sec-title{border-bottom-color:rgba(29,58,43,.18)}
+form,.wa-box{box-shadow:var(--shadow)}
+input,select{background:#fffdf7;border-color:rgba(29,58,43,.3);color-scheme:light}
+.wa-box pre{background:#f3ecd9}
+footer{background:#e8dfc6;border-top-color:rgba(29,58,43,.15)}
+.copy{color:#5d7263;border-top-color:rgba(29,58,43,.15)}
+.call-fab{color:#fff}
+nav .lang button{color:var(--cream-dim);border-color:rgba(29,58,43,.35)}
+nav .lang button.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
+@media(max-width:820px){.nav-links{background:rgba(248,242,228,.98)}.nav-links.open{border-bottom-color:rgba(29,58,43,.15)}}
