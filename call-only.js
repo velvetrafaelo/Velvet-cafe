@@ -50,6 +50,20 @@
     });
   }
 
+  /* E-mail to the owner about a new booking (EmailJS, free plan: 200 e-mails a month).
+     If it fails, nothing happens: the booking is already saved in the admin panel. */
+  function notifyOwner(r){
+    try{
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          service_id: 'service_pkdj5o9', template_id: 'template_whth0t4', user_id: 'wIn-4TA8caA-iV0jX',
+          template_params: { name: r.name.slice(0,80), phone: r.phone.slice(0,30), date: r.date, time: r.time, guests: r.guests }
+        })
+      }).catch(function(){});
+    }catch(_){}
+  }
+
   /* Capture phase on document: runs BEFORE the old WhatsApp handler, which we then stop. */
   document.addEventListener('submit', function(e){
     if (!e.target || e.target.id !== 'resForm') return;
@@ -63,6 +77,7 @@
     if (date < $('date').min) { msg.textContent = t.date; return; }
     msg.textContent = ''; if (btn) btn.disabled = true;
     save({name: name, phone: phone, date: date, time: time, guests: String(g)}).then(function(){
+      notifyOwner({name: name, phone: phone, date: date, time: time, guests: String(g)});
       msg.style.color = '#2b6b4e';
       msg.textContent = L().ok.replace('{phone}', phone);
       $('name').value = ''; $('phone').value = '';
