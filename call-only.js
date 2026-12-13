@@ -8,19 +8,19 @@
       p: "Fill in the details and we'll call you to confirm your table. Or call us directly.",
       ok: "✓ Thank you! Your request is received. We'll call you on {phone} to confirm.",
       fail: "Sorry, we couldn't send your request. Please call us: " + PHONE_TXT,
-      fill: 'Please fill in all fields.', bad: 'Please enter a valid phone number.', date: 'Please choose today or a future date.'
+      wait: 'Please wait a couple of minutes before sending another request, or call us.', fill: 'Please fill in all fields.', bad: 'Please enter a valid phone number.', date: 'Please choose today or a future date.'
     },
     ka: {
       p: 'შეავსეთ ველები და დაგირეკავთ მაგიდის დასადასტურებლად. ან პირდაპირ დაგვირეკეთ.',
       ok: '✓ გმადლობთ! თქვენი მოთხოვნა მიღებულია. დაგირეკავთ ნომერზე {phone} დასადასტურებლად.',
       fail: 'ბოდიში, მოთხოვნა ვერ გაიგზავნა. გთხოვთ, დაგვირეკოთ: ' + PHONE_TXT,
-      fill: 'გთხოვთ, შეავსოთ ყველა ველი.', bad: 'გთხოვთ, შეიყვანოთ სწორი ტელეფონის ნომერი.', date: 'გთხოვთ, აირჩიოთ დღევანდელი ან მომავალი თარიღი.'
+      wait: 'გთხოვთ, რამდენიმე წუთი დაელოდოთ ახალი მოთხოვნის გაგზავნამდე, ან დაგვირეკეთ.', fill: 'გთხოვთ, შეავსოთ ყველა ველი.', bad: 'გთხოვთ, შეიყვანოთ სწორი ტელეფონის ნომერი.', date: 'გთხოვთ, აირჩიოთ დღევანდელი ან მომავალი თარიღი.'
     },
     ru: {
       p: 'Заполните данные, и мы позвоним вам для подтверждения стола. Или позвоните нам сами.',
       ok: '✓ Спасибо! Заявка принята. Мы позвоним вам на {phone} для подтверждения.',
       fail: 'К сожалению, заявку не удалось отправить. Пожалуйста, позвоните нам: ' + PHONE_TXT,
-      fill: 'Пожалуйста, заполните все поля.', bad: 'Пожалуйста, введите корректный номер телефона.', date: 'Выберите сегодняшнюю или будущую дату.'
+      wait: 'Пожалуйста, подождите пару минут перед новой заявкой или позвоните нам.', fill: 'Пожалуйста, заполните все поля.', bad: 'Пожалуйста, введите корректный номер телефона.', date: 'Выберите сегодняшнюю или будущую дату.'
     }
   };
   var $ = function(id){ return document.getElementById(id); };
@@ -50,6 +50,31 @@
     });
   }
 
+  /* --- spam protection: hidden trap field, minimum fill time, and a limit per browser --- */
+  var LOADED = Date.now();
+  function addTrap(){
+    var f = $('resForm'); if (!f || $('resWebsite')) return;
+    var h = document.createElement('input'); h.type = 'text'; h.id = 'resWebsite'; h.name = 'website'; h.tabIndex = -1; h.autocomplete = 'off';
+    h.setAttribute('aria-hidden', 'true'); h.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0'; f.appendChild(h);
+  }
+  function tooMany(){
+    try{
+      var now = Date.now(), a = JSON.parse(localStorage.getItem('velvetRes') || '[]').filter(function(x){ return now - x < 3600000; });
+      if (a.length && now - a[a.length - 1] < 120000) return true;   /* one request per 2 minutes */
+      return a.length >= 4;                                          /* and at most 4 per hour */
+    }catch(_){ return false; }
+  }
+  function mark(){
+    try{
+      var now = Date.now(), a = JSON.parse(localStorage.getItem('velvetRes') || '[]').filter(function(x){ return now - x < 3600000; });
+      a.push(now); localStorage.setItem('velvetRes', JSON.stringify(a));
+    }catch(_){}
+  }
+  function looksLikeBot(){
+    var trap = $('resWebsite');
+    return (trap && trap.value) || (Date.now() - LOADED < 3000);
+  }
+
   /* E-mail to the owner about a new booking (EmailJS, free plan: 200 e-mails a month).
      If it fails, nothing happens: the booking is already saved in the admin panel. */
   function notifyOwner(r){
@@ -75,8 +100,11 @@
     if (!name || !phone || !date || !time) { msg.textContent = t.fill; return; }
     if (phone.replace(/\D/g,'').length < 7) { msg.textContent = t.bad; return; }
     if (date < $('date').min) { msg.textContent = t.date; return; }
+    if (looksLikeBot()) { msg.style.color = '#2b6b4e'; msg.textContent = t.ok.replace('{phone}', phone); return; }   /* silently ignore bots */
+    if (tooMany()) { msg.textContent = t.wait; return; }
     msg.textContent = ''; if (btn) btn.disabled = true;
     save({name: name, phone: phone, date: date, time: time, guests: String(g)}).then(function(){
+      mark();
       notifyOwner({name: name, phone: phone, date: date, time: time, guests: String(g)});
       msg.style.color = '#2b6b4e';
       msg.textContent = L().ok.replace('{phone}', phone);
@@ -88,6 +116,7 @@
   }, true);
 
   /* Re-apply our texts whenever the language switcher changes <html lang> */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTrap); else addTrap();
   new MutationObserver(applyText).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyText); else applyText();
 })();
